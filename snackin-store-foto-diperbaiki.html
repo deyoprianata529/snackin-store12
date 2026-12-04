@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snackin' Store</title>
+<style>
+/* ===== 1. VARIABEL WARNA & DASAR ===== */
+:root{--or:#E8590C;--or-d:#C2410C;--or-l:#FFE8D6;--cream:#FFF6E9;--white:#fff;--ink:#3B2314;--mut:#7A6455;--line:#F0DFCB}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:56px 0}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--or);color:#fff;padding:12px 24px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--or-d)}
+.btn.ghost{background:transparent;color:var(--or);border:2px solid var(--or)}
+.btn.ghost:hover{background:var(--or-l)}
+:focus-visible{outline:3px solid var(--or-d);outline-offset:2px}
+.title{font-size:2rem;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:28px}
+
+/* ===== 2. NAVIGASI ===== */
+header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Georgia,serif;font-weight:700;font-size:1.4rem;color:var(--or);text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--or)}
+.cartlink{background:var(--or-l);padding:6px 14px;border-radius:999px}
+.cartlink b{background:var(--or);color:#fff;border-radius:999px;padding:0 8px;margin-left:4px;font-size:.85rem}
+.burger{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--ink)}
+
+/* ===== 3. BERANDA ===== */
+.hero{background:linear-gradient(135deg,var(--or) 0%,#F59F4A 100%);color:#fff;padding:64px 0}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:3.2rem;margin-bottom:12px}
+.hero p{font-size:1.2rem;margin-bottom:24px;max-width:460px}
+.hero .btn{background:#fff;color:var(--or-d)}
+.hero .btn:hover{background:var(--cream)}
+.hero-art{font-size:6.5rem;text-align:center;line-height:1.1;letter-spacing:6px}
+.promo{background:var(--white);border:2px dashed var(--or);border-radius:16px;padding:18px 22px;margin-top:-28px;position:relative;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.promo strong{color:var(--or-d)}
+
+/* ===== 4. KATALOG ===== */
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.tools input{flex:1;min-width:220px;padding:12px 18px;border:2px solid var(--line);border-radius:999px;font:inherit;background:#fff}
+.tools input:focus{border-color:var(--or);outline:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+.chip.on{background:var(--or);border-color:var(--or);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.pic{height:150px;display:flex;align-items:center;justify-content:center;font-size:4.5rem;background:var(--or-l)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.15rem}
+.card p{color:var(--mut);font-size:.92rem;flex:1}
+.price{font-weight:800;color:var(--or-d);font-size:1.1rem}
+.card .btn{padding:10px;width:100%;text-align:center;margin-top:6px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px}
+
+/* ===== 5. KERANJANG & FORMULIR ===== */
+.shop{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.box h3{margin-bottom:14px}
+.item{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item .ic{font-size:2rem}
+.item small{color:var(--mut);display:block}
+.qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--or);background:#fff;color:var(--or);font-weight:700;cursor:pointer}
+.qty button:hover{background:var(--or-l)}
+.del{background:none;border:0;color:#B42318;cursor:pointer;font:inherit;font-size:.85rem;text-decoration:underline}
+.total{display:flex;justify-content:space-between;font-size:1.25rem;font-weight:800;padding-top:14px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+.box input,.box textarea{width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:12px;font:inherit}
+.box input:focus,.box textarea:focus{border-color:var(--or);outline:0}
+.err{color:#B42318;font-size:.85rem;min-height:1.1em}
+.box .btn{width:100%;margin-top:16px}
+.note{font-size:.82rem;color:var(--mut);margin-top:10px}
+
+/* ===== 6. TENTANG & KONTAK ===== */
+.about{background:#fff}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.about .art{background:var(--or-l);border-radius:24px;font-size:5rem;text-align:center;padding:40px 10px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+footer{background:var(--ink);color:#F5E6D3;text-align:center;padding:22px 10px;font-size:.9rem}
+
+/* ===== 7. NOTIFIKASI ===== */
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;transition:transform .3s;z-index:99}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ===== 8. RESPONSIF ===== */
+@media(max-width:800px){
+ .burger{display:block}
+ nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:16px;border-bottom:1px solid var(--line);gap:14px}
+ nav ul.open{display:flex}
+ .hero .wrap,.shop,.about .wrap{grid-template-columns:1fr}
+ .hero h1{font-size:2.4rem}
+ .hero-art{font-size:4.5rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- NAVIGASI -->
+<header>
+ <div class="wrap nav">
+  <a href="#beranda" class="logo">Snackin' Store</a>
+  <button class="burger" id="burger" aria-label="Buka menu">☰</button>
+  <nav><ul id="menu">
+   <li><a href="#beranda">Beranda</a></li>
+   <li><a href="#katalog">Produk</a></li>
+   <li><a href="#tentang">Tentang Kami</a></li>
+   <li><a href="#kontak">Kontak</a></li>
+   <li><a href="#keranjang" class="cartlink">Keranjang <b id="badge">0</b></a></li>
+  </ul></nav>
+ </div>
+</header>
+
+<!-- BERANDA -->
+<section class="hero" id="beranda">
+ <div class="wrap">
+  <div>
+   <h1>Snackin' Store</h1>
+   <p>Temukan Camilan Favoritmu di Satu Tempat!</p>
+   <a class="btn" href="#katalog">Belanja Sekarang</a>
+  </div>
+  <div class="hero-art" aria-hidden="true">🍌🍫<br>🍪🥤</div>
+ </div>
+</section>
+<div class="wrap" style="padding-top:0;padding-bottom:0">
+ <div class="promo"><strong>Promo Spesial!</strong> Gratis ongkir untuk pembelian di atas Rp100.000. Pesan lewat WhatsApp hari ini.</div>
+</div>
+
+<!-- KATALOG -->
+<section id="katalog">
+ <div class="wrap">
+  <h2 class="title">Katalog Produk</h2>
+  <p class="sub">Pilih camilan dan minuman favoritmu, lalu tambahkan ke keranjang.</p>
+  <div class="tools">
+   <input type="search" id="cari" placeholder="Cari produk, misal: basreng" aria-label="Cari produk">
+   <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<!-- KERANJANG & PEMESANAN -->
+<section id="keranjang" style="background:#FFEFD9">
+ <div class="wrap">
+  <h2 class="title">Keranjang & Pemesanan</h2>
+  <p class="sub">Cek pesananmu, isi data pengiriman, lalu kirim lewat WhatsApp.</p>
+  <div class="shop">
+   <div class="box">
+    <h3>Keranjang Belanja</h3>
+    <div id="cart"></div>
+    <div class="total"><span>Total</span><span id="total">Rp0</span></div>
+   </div>
+   <div class="box">
+    <h3>Formulir Pemesanan</h3>
+    <label for="nama">Nama lengkap</label>
+    <input id="nama" autocomplete="name"><div class="err" id="e1"></div>
+    <label for="hp">Nomor WhatsApp</label>
+    <input id="hp" type="tel" placeholder="08123456789" autocomplete="tel"><div class="err" id="e2"></div>
+    <label for="alamat">Alamat pengiriman</label>
+    <textarea id="alamat" rows="3"></textarea><div class="err" id="e3"></div>
+    <button class="btn" id="kirim">Pesan via WhatsApp</button>
+    <p class="note">Ini simulasi toko untuk tugas kuliah. Tidak ada pembayaran online; pesanan dikirim sebagai pesan WhatsApp.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- TENTANG KAMI -->
+<section class="about" id="tentang">
+ <div class="wrap">
+  <div class="art" aria-hidden="true">🍿🍪🍫</div>
+  <div>
+   <h2 class="title">Tentang Kami</h2>
+   <p>Snackin' Store adalah toko online makanan ringan yang menyediakan beragam camilan dan minuman untuk menemani waktu santai, belajar, maupun berkumpul bersama keluarga dan teman.</p>
+   <p style="margin-top:10px">Kami menghadirkan pilihan keripik, basreng, cookies, cokelat, dan minuman dengan informasi produk serta harga yang jelas. Melalui toko ini, pelanggan dapat melihat katalog, memilih produk, dan mencoba proses pemesanan dengan mudah.</p>
+   <p style="margin-top:10px"><strong>Catatan:</strong> Snackin' Store merupakan proyek simulasi untuk tugas perkuliahan.</p>
+  </div>
+ </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak">
+ <div class="wrap">
+  <h2 class="title">Kontak</h2>
+  <p class="sub">Ada pertanyaan? Hubungi kami.</p>
+  <div class="contact">
+   <div class="box"><h3>WhatsApp</h3><p id="waShow"></p><p class="note">Nomor contoh untuk simulasi tugas; ganti dengan nomor toko yang benar sebelum menerima pesanan.</p></div>
+   <div class="box"><h3>Email</h3><p>kontak@snackinstore.example</p><p class="note">Email contoh untuk tugas.</p></div>
+   <div class="box"><h3>Alamat</h3><p>Jl. Jenderal Sudirman, Indonesia (alamat umum)</p></div>
+   <div class="box"><h3>Jam buka</h3><p>Setiap hari, 08.00–20.00 WIB</p></div>
+  </div>
+ </div>
+</section>
+
+<footer>© 2026 Snackin' Store. Dibuat untuk tugas perkuliahan.</footer>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== PENGATURAN: ganti nomor WhatsApp penjual (format 62, tanpa + dan 0 di depan) ===== */
+var NOMOR_PENJUAL = "6280000000000"; // NOMOR SIMULASI: ganti dengan nomor WhatsApp toko yang benar sebelum digunakan
+
+/* ===== DATA PRODUK =====
+   Untuk foto asli, tambahkan properti img: "https://alamat-gambar.jpg" */
+var PRODUK = [
+ {id:1,nama:"Keripik Singkong Original",kat:"Keripik",harga:15000,ikon:"🥔",desk:"Renyah, gurih, digoreng tipis. Kemasan 200 g.",img:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=800&auto=format&fit=crop&q=85"},
+ {id:2,nama:"Keripik Singkong Balado",kat:"Keripik",harga:17000,ikon:"🌶️",desk:"Pedas manis khas balado. Kemasan 200 g.",img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&auto=format&fit=crop&q=85"},
+ {id:3,nama:"Keripik Pisang Cokelat",kat:"Keripik",harga:18000,ikon:"🍌",desk:"Pisang kepok renyah dibalut cokelat. 150 g.",img:"https://www.grizly.pl/ImgGalery/Img1/banan-platky-v-horke-cokolade-8595678421629-popisek.jpg"},
+ {id:4,nama:"Keripik Pisang Manis",kat:"Keripik",harga:16000,ikon:"🍌",desk:"Manis alami dengan tekstur garing. 150 g.",img:"https://images.unsplash.com/photo-1587132137056-bfbf0166836e?w=800&auto=format&fit=crop&q=85"},
+ {id:5,nama:"Basreng Pedas Daun Jeruk",kat:"Basreng",harga:20000,ikon:"🍢",desk:"Bakso goreng pedas dengan aroma daun jeruk. 150 g.",img:"https://down-id.img.susercontent.com/file/dcd2cd2f84e3fe92c1123705e5989a1d"},
+ {id:6,nama:"Basreng Original",kat:"Basreng",harga:18000,ikon:"🍢",desk:"Gurih dan krispi, cocok untuk teman santai. 150 g.",img:"https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=800&auto=format&fit=crop&q=85"},
+ {id:7,nama:"Choco Chip Cookies",kat:"Cookies",harga:25000,ikon:"🍪",desk:"Cookies renyah dengan potongan cokelat. Isi 10 pcs.",img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800&auto=format&fit=crop&q=85"},
+ {id:8,nama:"Butter Cookies",kat:"Cookies",harga:28000,ikon:"🧈",desk:"Lembut, wangi mentega. Isi 12 pcs.",img:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800&auto=format&fit=crop&q=85"},
+ {id:9,nama:"Cokelat Batang Susu",kat:"Cokelat",harga:22000,ikon:"🍫",desk:"Cokelat susu lembut dan creamy. 100 g.",img:"https://images.unsplash.com/photo-1511381939415-e44015466834?w=800&auto=format&fit=crop&q=85"},
+ {id:10,nama:"Cokelat Hazelnut",kat:"Cokelat",harga:30000,ikon:"🌰",desk:"Cokelat dengan kacang hazelnut. 100 g.",img:"https://images.unsplash.com/photo-1511381939415-e44015466834?w=800&auto=format&fit=crop&q=85"},
+ {id:11,nama:"Es Teh Lemon Botol",kat:"Minuman",harga:12000,ikon:"🍋",desk:"Teh dingin segar dengan lemon. 350 ml.",img:"https://www.secretrecipe.com.my/uploads/zLex7603EwJCJC1JnOGT9OsqIJvygolOdeXQPce9.jpg"},
+ {id:12,nama:"Kopi Susu Gula Aren",kat:"Minuman",harga:16000,ikon:"☕",desk:"Kopi susu kekinian, manis pas. 250 ml.",img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&auto=format&fit=crop&q=85"}
+];
+var KATEGORI = ["Semua","Keripik","Basreng","Cookies","Cokelat","Minuman"];
+var kategoriAktif = "Semua";
+var keranjang = [];
+
+/* ===== UTILITAS ===== */
+function rp(n){ return "Rp" + n.toLocaleString("id-ID"); }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function toast(t){ var e=$("toast"); e.textContent=t; e.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(function(){e.classList.remove("show");},1800); }
+
+/* ===== LOCALSTORAGE (dibungkus try/catch agar tidak error bila diblokir) ===== */
+function simpan(){ try{ localStorage.setItem("snackin_cart",JSON.stringify(keranjang)); }catch(e){} }
+function muat(){
+ try{
+  var d=JSON.parse(localStorage.getItem("snackin_cart")||"[]");
+  if(Array.isArray(d)) keranjang=d.filter(function(x){return PRODUK.some(function(p){return p.id===x.id;}) && x.qty>0;});
+ }catch(e){ keranjang=[]; }
+}
+
+/* ===== KATALOG + PENCARIAN ===== */
+function renderChips(){
+ $("chips").innerHTML = KATEGORI.map(function(k){
+  return '<button class="chip'+(k===kategoriAktif?' on':'')+'" data-k="'+k+'">'+k+'</button>';
+ }).join("");
+}
+function renderProduk(){
+ var q = $("cari").value.trim().toLowerCase();
+ var hasil = PRODUK.filter(function(p){
+  return (kategoriAktif==="Semua"||p.kat===kategoriAktif) && p.nama.toLowerCase().indexOf(q)!==-1;
+ });
+ $("grid").innerHTML = hasil.length ? hasil.map(function(p){
+  var gambar = p.img ? '<img src="'+esc(p.img)+'" alt="'+esc(p.nama)+'" loading="lazy" onerror="this.replaceWith(document.createTextNode(\''+esc(p.ikon)+'\'))">' : p.ikon;
+  return '<article class="card"><div class="pic">'+gambar+'</div><div class="body"><h3>'+esc(p.nama)+'</h3><p>'+esc(p.desk)+'</p><div class="price">'+rp(p.harga)+'</div><button class="btn" data-add="'+p.id+'">Tambah ke Keranjang</button></div></article>';
+ }).join("") : '<div class="empty">Produk tidak ditemukan. Coba kata kunci lain.</div>';
+}
+
+/* ===== KERANJANG ===== */
+function tambah(id){
+ var it = keranjang.find(function(x){return x.id===id;});
+ if(it) it.qty++; else keranjang.push({id:id,qty:1});
+ renderKeranjang(); toast("Ditambahkan ke keranjang");
+}
+function ubah(id,d){
+ var it = keranjang.find(function(x){return x.id===id;});
+ if(!it) return;
+ it.qty += d;
+ if(it.qty<=0) keranjang = keranjang.filter(function(x){return x.id!==id;});
+ renderKeranjang();
+}
+function hapus(id){ keranjang = keranjang.filter(function(x){return x.id!==id;}); renderKeranjang(); }
+function hitungTotal(){
+ return keranjang.reduce(function(s,x){
+  var p = PRODUK.find(function(q){return q.id===x.id;}); return s + p.harga*x.qty;
+ },0);
+}
+function renderKeranjang(){
+ $("cart").innerHTML = keranjang.length ? keranjang.map(function(x){
+  var p = PRODUK.find(function(q){return q.id===x.id;});
+  return '<div class="item"><div class="ic">'+p.ikon+'</div><div><strong>'+esc(p.nama)+'</strong><small>'+rp(p.harga)+' / item</small><div class="qty"><button data-min="'+p.id+'" aria-label="Kurangi">−</button><span>'+x.qty+'</span><button data-plus="'+p.id+'" aria-label="Tambah">+</button></div></div><div style="text-align:right"><strong>'+rp(p.harga*x.qty)+'</strong><br><button class="del" data-del="'+p.id+'">Hapus</button></div></div>';
+ }).join("") : '<p class="sub" style="margin:0">Keranjang masih kosong. Pilih produk di katalog dulu, ya.</p>';
+ $("total").textContent = rp(hitungTotal());
+ $("badge").textContent = keranjang.reduce(function(s,x){return s+x.qty;},0);
+ simpan();
+}
+
+/* ===== FORM + WHATSAPP ===== */
+function kirimWA(){
+ var nama=$("nama").value.trim(), hp=$("hp").value.trim(), alamat=$("alamat").value.trim(), ok=true;
+ $("e1").textContent=$("e2").textContent=$("e3").textContent="";
+ if(!keranjang.length){ toast("Keranjang masih kosong"); return; }
+ if(nama.length<3){ $("e1").textContent="Isi nama lengkap (minimal 3 huruf)."; ok=false; }
+ if(!/^(\+62|62|0)8[0-9]{7,12}$/.test(hp.replace(/[\s-]/g,""))){ $("e2").textContent="Nomor WhatsApp tidak valid. Contoh: 08123456789"; ok=false; }
+ if(alamat.length<8){ $("e3").textContent="Isi alamat dengan lengkap."; ok=false; }
+ if(!ok) return;
+ var baris = keranjang.map(function(x,i){
+  var p = PRODUK.find(function(q){return q.id===x.id;});
+  return (i+1)+". "+p.nama+" x"+x.qty+" = "+rp(p.harga*x.qty);
+ });
+ var pesan = "Halo Snackin' Store, saya ingin memesan:\n\n"+baris.join("\n")+"\n\nTotal: "+rp(hitungTotal())+"\n\nNama: "+nama+"\nWhatsApp: "+hp+"\nAlamat: "+alamat;
+ var url = "https://wa.me/"+NOMOR_PENJUAL+"?text="+encodeURIComponent(pesan);
+ window.open(url,"_blank");
+}
+
+/* ===== EVENT ===== */
+document.addEventListener("click",function(e){
+ var t=e.target;
+ if(t.dataset.add) tambah(+t.dataset.add);
+ if(t.dataset.plus) ubah(+t.dataset.plus,1);
+ if(t.dataset.min) ubah(+t.dataset.min,-1);
+ if(t.dataset.del) hapus(+t.dataset.del);
+ if(t.dataset.k){ kategoriAktif=t.dataset.k; renderChips(); renderProduk(); }
+ if(t.closest("#menu a")) $("menu").classList.remove("open");
+});
+$("cari").addEventListener("input",renderProduk);
+$("kirim").addEventListener("click",kirimWA);
+$("burger").addEventListener("click",function(){ $("menu").classList.toggle("open"); });
+
+/* ===== MULAI ===== */
+$("waShow").textContent = "+" + NOMOR_PENJUAL;
+muat(); renderChips(); renderProduk(); renderKeranjang();
+</script>
+</body>
+</html>
